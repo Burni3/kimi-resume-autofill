@@ -80,3 +80,9 @@ kimi-resume-autofill/
 - **UTF-8 安全通信**：内置 [webbridge.py](.agents/skills/resume-autofill/scripts/webbridge.py)，解决 Windows PowerShell 传中文变乱码的问题。
 - **适配主流招聘系统**：针对 **Moka (Sugar Design)**、**国聘 (iguopin)**、**北森**、**Ant Design / ElementUI** 封装了真实指针点击（`mouse_click`）、自动补全点选与失焦校验（blur commit）实践。
 - **安全边界**：不绕过验证码、短信验证与手机签名；不擅自提交最终投递。
+
+## 致谢与底层依赖
+
+- 本项目的浏览器桥接能力基于 Moonshot AI（月之暗面）推出的 **Kimi 浏览器插件（Kimi WebBridge / Kimi Browser Extension）**，本地守护进程监听 `10086` 端口并向浏览器扩展转发操作指令，从而在保留用户真实登录态的前提下完成自动化操作。
+- 配套生态参考：[MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)
+
