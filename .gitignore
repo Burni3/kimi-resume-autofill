@@ -1,0 +1,16 @@
+# Personal profile & attachments (keep private!)
+profile.txt
+个人信息/
+attachments/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+!demo/*.png
+!demo/*.gif
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
