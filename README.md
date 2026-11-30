@@ -10,7 +10,21 @@
 
 ## 别人下载后怎么使用？
 
-### 第一步：安装 Skill
+> [!IMPORTANT]
+> **核心前提：必须先安装 Kimi 浏览器插件并接通本地桥接服务（`kimi-webbridge`）！**
+> 本 Skill 不会自带浏览器，也不会启动无头浏览器，而是通过 Kimi 官方浏览器插件的本地桥接通道直接操作你正在使用的 Chrome（从而保留全部网申登录态）。**如果未安装或未连接 Kimi 浏览器插件，本 Skill 无法工作。**
+
+### 第一步：安装并连接 Kimi 浏览器插件（必装）
+
+1. 在 Chrome / Edge 浏览器中安装 **Kimi 浏览器插件（Kimi Browser Extension / Kimi WebBridge）**（可参考 [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) 生态指引或在浏览器扩展商店搜索安装），并按插件提示完成本地 `kimi-webbridge` 守护进程初始化。
+2. 在终端验证插件与本地桥接是否已连接：
+   ```powershell
+   & "$env:USERPROFILE\.kimi-webbridge\bin\kimi-webbridge.exe" status
+   ```
+   看到输出中同时包含 `"running": true` 且 `"extension_connected": true` 即表示浏览器桥接已就绪。
+3. **开启文件上传权限（如需自动传简历/证件照）**：在 Chrome 地址栏打开 `chrome://extensions` → 找到 **Kimi** → 点击 **详细信息** → 开启 **允许访问文件网址（Allow access to file URLs）**。
+
+### 第二步：下载并安装本 Skill
 
 你可以选择以下任意一种方式把 `resume-autofill` 装到你的 AI Agent 中：
 
@@ -26,15 +40,6 @@
     - Antigravity：`~/.gemini/config/skills/resume-autofill/`
     - Claude Code：`~/.claude/skills/resume-autofill/`
     - Codex：`~/.codex/skills/resume-autofill/`
-
-### 第二步：准备 Kimi 浏览器插件环境
-
-1. 在 Chrome 中安装 **Kimi 浏览器插件**，并确保本地 `kimi-webbridge` 守护进程已连接：
-   ```powershell
-   & "$env:USERPROFILE\.kimi-webbridge\bin\kimi-webbridge.exe" status
-   ```
-   看到 `"running": true` 且 `"extension_connected": true` 即表示就绪。
-2. 如需让 Agent 自动上传本地 PDF 简历或证件照，请在 Chrome 地址栏打开 `chrome://extensions` → 找到 **Kimi** → **详细信息** → 开启 **允许访问文件网址（Allow access to file URLs）**。
 
 ### 第三步：准备你的个人简历主档案
 
